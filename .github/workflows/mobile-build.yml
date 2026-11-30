@@ -1,0 +1,76 @@
+name: Mobile Build (Android APK & iOS)
+
+on:
+  push:
+    branches:
+      - Mobile
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies & build web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync Capacitor Android
+        working-directory: apps/web
+        run: npx cap sync android
+
+      - name: Build Debug APK (assinado para testes)
+        working-directory: apps/web/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hortobots-planning-android-apk
+          path: apps/web/android/app/build/outputs/apk/debug/app-debug.apk
+
+  build-ios-archive:
+    name: Build iOS Project (Unsigned)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies & build web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync Capacitor iOS
+        working-directory: apps/web
+        run: npx cap sync ios
+
+      - name: Build iOS Simulator / Unsigned App
+        working-directory: apps/web/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+
+      - name: Upload iOS App artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hortobots-planning-ios-app
+          path: apps/web/ios/App/build/Release-iphoneos/App.app

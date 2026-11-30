@@ -9,6 +9,10 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@capacitor/status-bar": "^8.0.4",
     "@fontsource/alegreya-sc": "5.1.1",
     "@fontsource/barlow-condensed": "5.1.1",
     "@fontsource/caveat": "5.1.1",
@@ -26,6 +30,7 @@
     "zustand": "5.0.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
     "@vitejs/plugin-react": "4.3.4",
