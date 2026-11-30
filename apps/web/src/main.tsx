@@ -1,6 +1,9 @@
 import React from 'react'; import ReactDOM from 'react-dom/client'; import { BrowserRouter } from 'react-router-dom'; import { QueryClient, QueryClientProvider } from '@tanstack/react-query'; import '@fontsource/open-sans/400.css'; import '@fontsource/open-sans/700.css'; import '@fontsource/barlow-condensed/700.css'; import '@fontsource/alegreya-sc/700.css'; import '@fontsource/caveat/600.css'; import './styles.css'; import './responsive.css'; import { App } from './App';
 import './activity.css';
 import './teamPortal.css';
+import { installOfflineFetch } from './offlineFetch';
+
+installOfflineFetch();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

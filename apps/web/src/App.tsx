@@ -65,6 +65,7 @@ import {
   type AttemptMission
 } from '@hortobots/shared';
 import { MissionAssertivenessChart, ATTEMPT_COLORS } from './MissionAssertivenessChart';
+import { OfflineMediaButton } from './OfflineMediaButton';
 import { SingleMissionChart } from './SingleMissionChart';
 import { RoundScoreSheet } from './RoundScoreSheet';
 import { TEAMS, getTeamKey, withTeamTag, isTeamTag, displayDate, teamFromRoute, notebookRoute } from './teams';
@@ -2715,7 +2716,15 @@ function TestView() {
       {item.media?.length > 0 && <section className="test-detail-media" aria-label="Mídias do teste">{item.media.map((media: any, i: number) => {
         const url = resolveTestMediaUrl(media);
         const video = String(media.type || '').startsWith('video') || /\.(mp4|webm|mov|ogg|m4v)(\?|$)/i.test(url) || /\.(mp4|webm|mov|ogg|m4v)$/i.test(media.name || '');
-        return <button key={i} aria-label={`Abrir ${media.name}`} onClick={() => setFocus({ url, name: media.name, video })}>{video ? <video src={url} muted playsInline preload="metadata" /> : <img src={url} alt={media.name} loading="lazy" />}<span>{media.name}</span></button>;
+        return (
+          <div key={i} className="test-detail-media-item">
+            <button type="button" aria-label={`Abrir ${media.name}`} onClick={() => setFocus({ url, name: media.name, video })}>
+              {video ? <video src={url} muted playsInline preload="metadata" /> : <img src={url} alt={media.name} loading="lazy" />}
+              <span>{media.name}</span>
+            </button>
+            <OfflineMediaButton url={url} name={media.name || 'Mídia'} />
+          </div>
+        );
       })}</section>}
       {id && <FeedbackThread targetKind="testes" targetId={id} user={user} />}
     </>}

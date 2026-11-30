@@ -4,7 +4,12 @@ on:
   push:
     branches:
       - Mobile
+    tags:
+      - 'v*'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-android-apk:
@@ -32,20 +37,29 @@ jobs:
         working-directory: apps/web
         run: npx cap sync android
 
-      - name: Build Debug APK (assinado para testes)
+      - name: Build Debug APK
         working-directory: apps/web/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Rename APK
+        run: cp apps/web/android/app/build/outputs/apk/debug/app-debug.apk hortobots-planning.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: hortobots-planning-android-apk
-          path: apps/web/android/app/build/outputs/apk/debug/app-debug.apk
+          path: hortobots-planning.apk
+
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: hortobots-planning.apk
 
   build-ios-archive:
-    name: Build iOS Project (Unsigned)
+    name: Build iOS App
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -64,13 +78,21 @@ jobs:
         working-directory: apps/web
         run: npx cap sync ios
 
-      - name: Build iOS Simulator / Unsigned App
+      - name: Build iOS App (Unsigned)
         working-directory: apps/web/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          cd build/Release-iphoneos
+          zip -r ../../../../hortobots-planning-ios.zip App.app
 
       - name: Upload iOS App artifact
         uses: actions/upload-artifact@v4
         with:
           name: hortobots-planning-ios-app
-          path: apps/web/ios/App/build/Release-iphoneos/App.app
+          path: apps/web/hortobots-planning-ios.zip
+
+      - name: Attach iOS App to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: apps/web/hortobots-planning-ios.zip

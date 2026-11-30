@@ -25,3 +25,17 @@ git checkout v0.1
   - Android configurado com modo imersivo fullscreen (`MainActivity.java`) e permissões declaradas em `AndroidManifest.xml` (`INTERNET`, `ACCESS_NETWORK_STATE`, `CAMERA`, `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO`).
   - iOS configurado com `UIStatusBarHidden = true` e descrições de uso de câmera/galeria em `Info.plist`.
   - Workflow `.github/workflows/mobile-build.yml` criado para gerar automaticamente o APK Android (`app-debug.apk`) e o build iOS (`App.app`) no GitHub Actions.
+
+---
+
+## v0.2 — Sincronização Automática (IndexedDB), Leitura/PDF Offline, Portal BIOGLOW Offline e Download Sob Demanda de Mídias
+
+- **Sincronização Automática em Wi-Fi / Conexão (IndexedDB)**:
+  - `apps/web/src/offlineStore.ts` e `apps/web/src/offlineFetch.ts`: interceptor offline-first para todas as requisições `GET /api/*`, salvando registros, testes, eventos, feedbacks, documentos oficiais, atualizações, banners, Portal BIOGLOW e notícias de biologia no IndexedDB automaticamente quando há conexão.
+  - Sincronização em segundo plano ao carregar o app e ao retornar à conexão (`online`).
+- **Leitura Completa Sem Internet (Incluindo PDFs)**:
+  - Histórico completo acessível offline a partir do IndexedDB e Service Worker, com exportação de relatórios em PDF funcionando sem internet.
+- **Download Sob Demanda de Imagens e Vídeos**:
+  - `apps/web/src/OfflineMediaButton.tsx`: botão dedicado **Baixar** (com estado **Salvo offline**) em cada imagem e vídeo, evitando downloads automáticos pesados.
+- **Release com APK e App iOS**:
+  - `.github/workflows/mobile-build.yml` atualizado para compilar e anexar automaticamente `hortobots-planning.apk` e `hortobots-planning-ios.zip` diretamente na Release do GitHub.

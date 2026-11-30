@@ -10626,3 +10626,27 @@ textarea,
   border-color: rgba(241, 245, 249, 0.18) !important;
   background: rgba(15, 23, 42, 0.75) !important;
 }
+
+/* Botão dedicado de download offline para mídias sob demanda */
+.offline-media-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(98, 179, 0, 0.45);
+  background: rgba(15, 23, 42, 0.85);
+  color: #a3e635;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.offline-media-btn.saved {
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #4ade80;
+  cursor: default;
+}
+.offline-media-btn:disabled {
+  opacity: 0.85;
+}
