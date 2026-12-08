@@ -19,6 +19,9 @@ import {
   type CompetitionDoc,
   INITIAL_OFFICIAL_DOCUMENTS
 } from './competitionData';
+import { API } from './client';
+import { getMediaOffline } from './offlineStore';
+import { OfflineMediaButton } from './OfflineMediaButton';
 
 interface CompetitionDocumentsViewProps {
   user: any;
@@ -32,6 +35,8 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
   const [selectedRegion, setSelectedRegion] = useState<'TODAS' | 'SP'>('TODAS');
   const [selectedDoc, setSelectedDoc] = useState<CompetitionDoc | null>(INITIAL_OFFICIAL_DOCUMENTS[0] || null);
   const [isFullScreen, setIsFullScreen] = useState(false);
+  const [offlineBlobUrl, setOfflineBlobUrl] = useState<string | null>(null);
+  const [offlineUnavailable, setOfflineUnavailable] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -72,9 +77,43 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
   };
 
   const getDocViewerUrl = (doc: CompetitionDoc) => {
+    const base = API || '';
     // Adiciona timestamp/versão para garantir que o navegador nunca use cache de arquivos antigos
-    return `/api/documentos/download/${doc.id}?v=ptbr_sesi_v3`;
+    return `${base}/api/documentos/download/${doc.id}?v=ptbr_sesi_v3`;
   };
+
+  useEffect(() => {
+    let active = true;
+    let createdUrl: string | null = null;
+    setOfflineBlobUrl(null);
+    setOfflineUnavailable(false);
+
+    if (!selectedDoc) return;
+
+    const remoteUrl = getDocViewerUrl(selectedDoc);
+    getMediaOffline(remoteUrl)
+      .then((cached) => {
+        if (!active) return;
+        if (cached?.blob) {
+          createdUrl = URL.createObjectURL(cached.blob);
+          setOfflineBlobUrl(createdUrl);
+        } else if (!navigator.onLine) {
+          setOfflineUnavailable(true);
+        }
+      })
+      .catch(() => {
+        if (active && !navigator.onLine) {
+          setOfflineUnavailable(true);
+        }
+      });
+
+    return () => {
+      active = false;
+      if (createdUrl) {
+        URL.revokeObjectURL(createdUrl);
+      }
+    };
+  }, [selectedDoc]);
 
   const filteredDocs = documents.filter((doc) => {
     const matchComp = selectedComp === 'TODAS' || doc.competition === selectedComp;
@@ -302,6 +341,10 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
                       <Download size={18} />
                       <span>Baixar Folha de Avaliação (PDF)</span>
                     </a>
+                    <OfflineMediaButton
+                      url={getDocViewerUrl(selectedDoc)}
+                      name={`${selectedDoc.title}.pdf`}
+                    />
                     <button
                       type="button"
                       onClick={() => setIsFullScreen(true)}
@@ -323,11 +366,21 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
                   </div>
 
                   <div className="preview-frame-container">
-                    <iframe
-                      src={`${getDocViewerUrl(selectedDoc)}#toolbar=1&navpanes=0`}
-                      title={selectedDoc.title}
-                      className="preview-iframe"
-                    />
+                    {offlineUnavailable ? (
+                      <div style={{ padding: '2rem', textAlign: 'center' }}>
+                        <AlertCircle size={32} style={{ margin: '0 auto 0.75rem' }} />
+                        <p>Documento não baixado para acesso offline.</p>
+                        <p style={{ fontSize: '0.875rem', opacity: 0.75 }}>
+                          Conecte-se ao Wi-Fi e clique em &quot;Baixar&quot; para visualizar offline.
+                        </p>
+                      </div>
+                    ) : (
+                      <iframe
+                        src={`${offlineBlobUrl || getDocViewerUrl(selectedDoc)}#toolbar=1&navpanes=0`}
+                        title={selectedDoc.title}
+                        className="preview-iframe"
+                      />
+                    )}
                   </div>
                 </div>
               </aside>
@@ -367,7 +420,7 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
             </div>
           </div>
           <iframe
-            src={`${getDocViewerUrl(selectedDoc)}#toolbar=1`}
+            src={`${offlineBlobUrl || getDocViewerUrl(selectedDoc)}#toolbar=1`}
             title={selectedDoc.title}
             className="doc-fullscreen-iframe"
           />

@@ -66,6 +66,7 @@ import {
 } from '@hortobots/shared';
 import { MissionAssertivenessChart, ATTEMPT_COLORS } from './MissionAssertivenessChart';
 import { OfflineMediaButton } from './OfflineMediaButton';
+import { isMediaSavedOffline, saveMediaOffline } from './offlineStore';
 import { SingleMissionChart } from './SingleMissionChart';
 import { RoundScoreSheet } from './RoundScoreSheet';
 import { TEAMS, getTeamKey, withTeamTag, isTeamTag, displayDate, teamFromRoute, notebookRoute } from './teams';
@@ -2599,6 +2600,25 @@ function TestView() {
     const raw = media.url || media.data || `/api/media/testes/${item?.date}-${item?.id}/${media.path || media.name}`;
     return String(raw).startsWith('/api/') ? API + raw : String(raw);
   };
+  useEffect(() => {
+    if (!item?.media?.length || !navigator.onLine) return;
+    let active = true;
+    (async () => {
+      for (const media of item.media) {
+        if (!active) break;
+        const url = resolveTestMediaUrl(media);
+        try {
+          const saved = await isMediaSavedOffline(url);
+          if (!saved && active) {
+            await saveMediaOffline(url, media.name || 'Mídia');
+          }
+        } catch {
+          // Ignora falha pontual de download automático
+        }
+      }
+    })();
+    return () => { active = false; };
+  }, [item]);
   return <Shell><main className="content test-detail page-transition">
     <div className="page-title"><h1>Teste e simulação</h1><Link className="button" to="/calendario?view=list">Pesquisar registros</Link></div>
     {error ? <p className="empty-public" role="alert">{error}</p> : !item ? <p className="empty-public" role="status">Carregando teste...</p> : <>
