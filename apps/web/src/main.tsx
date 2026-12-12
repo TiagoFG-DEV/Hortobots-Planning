@@ -2,8 +2,20 @@ import React from 'react'; import ReactDOM from 'react-dom/client'; import { Bro
 import './activity.css';
 import './teamPortal.css';
 import { installOfflineFetch } from './offlineFetch';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
 
 installOfflineFetch();
+
+if (Capacitor.isNativePlatform()) {
+  CapApp.addListener('backButton', ({ canGoBack }) => {
+    if (canGoBack || window.history.length > 1) {
+      window.history.back();
+    } else {
+      CapApp.minimizeApp();
+    }
+  }).catch(() => {});
+}
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

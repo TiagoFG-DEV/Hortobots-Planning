@@ -1,14 +1,16 @@
-import { readApiCache, saveApiCache } from './offlineStore';
+import { isMediaSavedOffline, readApiCache, saveApiCache, saveMediaOffline } from './offlineStore';
 
 const SYNC_ENDPOINTS = [
   '/api/records',
   '/api/testes',
   '/api/events',
   '/api/updates',
-  '/api/banners',
   '/api/documents',
   '/api/season-project',
-  '/api/bioglow/news'
+  '/api/bioglow/news',
+  '/api/public/teams/sesi-hortobots-fll',
+  '/api/public/teams/under-construction-fll',
+  '/api/public/teams/hortobots-obr'
 ];
 
 let installed = false;
@@ -61,14 +63,36 @@ export function installOfflineFetch(): void {
     }
   };
 
-  // Sincroniza dados principais em segundo plano quando há conexão
-  const syncAll = () => {
+  // Sincroniza dados principais e PDFs de competição em segundo plano quando há conexão (Wi-Fi ou dados móveis)
+  const syncAll = async () => {
     if (!navigator.onLine) return;
-    SYNC_ENDPOINTS.forEach(ep => {
-      window.fetch(ep).catch(() => {});
-    });
+    await Promise.all(
+      SYNC_ENDPOINTS.map(ep => window.fetch(ep).catch(() => null))
+    );
+
+    // Baixa automaticamente PDFs de competição para acesso offline (vídeos e fotos permanecem opcionais)
+    try {
+      const docsRes = await window.fetch('/api/documents');
+      if (docsRes.ok) {
+        const docs = await docsRes.json();
+        if (Array.isArray(docs)) {
+          for (const doc of docs) {
+            const url = doc?.fileUrl || doc?.url || (doc?.id ? `/api/documents/${doc.id}/file` : '');
+            if (!url) continue;
+            const isPdf = String(url).toLowerCase().includes('.pdf') || String(doc?.mimeType || '').includes('pdf') || String(doc?.type || '').toLowerCase().includes('pdf');
+            if (!isPdf) continue;
+            const already = await isMediaSavedOffline(url);
+            if (!already) {
+              await saveMediaOffline(url, doc?.title || doc?.name || 'Documento PDF').catch(() => {});
+            }
+          }
+        }
+      }
+    } catch {
+      // Ignora falhas silenciosamente em segundo plano
+    }
   };
 
-  window.addEventListener('online', syncAll);
-  window.setTimeout(syncAll, 2500);
+  window.addEventListener('online', () => { void syncAll(); });
+  window.setTimeout(() => { void syncAll(); }, 2500);
 }
