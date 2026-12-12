@@ -256,6 +256,13 @@ async function ensureLocalDirs() {
   await mkdir(projectMediaRoot, { recursive: true });
 }
 
+const needsUpgrade = (d: SeasonProjectData | null | undefined): boolean =>
+  !d ||
+  !Array.isArray(d.tests) ||
+  d.tests.length === 0 ||
+  !d.article?.sections?.length ||
+  d.article.sections.some(s => s.status === 'em_aberto' || s.body.includes('[Em aberto'));
+
 export const seasonProjectService = {
   async get(): Promise<SeasonProjectData> {
     if (isSupabaseEnabled && supabase) {
@@ -265,7 +272,7 @@ export const seasonProjectService = {
           .select('setting_value')
           .eq('setting_key', SETTINGS_KEY)
           .maybeSingle();
-        if (!error && data?.setting_value) {
+        if (!error && data?.setting_value && !needsUpgrade(data.setting_value as SeasonProjectData)) {
           return data.setting_value as SeasonProjectData;
         }
       } catch (err) {
@@ -276,7 +283,8 @@ export const seasonProjectService = {
         const { data, error } = await supabase.storage.from(supabaseBucket).download(CLOUD_JSON_PATH);
         if (!error && data) {
           const text = await data.text();
-          return JSON.parse(text) as SeasonProjectData;
+          const parsed = JSON.parse(text) as SeasonProjectData;
+          if (!needsUpgrade(parsed)) return parsed;
         }
       } catch {
         // ainda não criado no bucket
@@ -286,7 +294,8 @@ export const seasonProjectService = {
     try {
       if (existsSync(projectFilePath)) {
         const raw = await readFile(projectFilePath, 'utf8');
-        return JSON.parse(raw) as SeasonProjectData;
+        const parsed = JSON.parse(raw) as SeasonProjectData;
+        if (!needsUpgrade(parsed)) return parsed;
       }
     } catch {
       // fallback para padrão
