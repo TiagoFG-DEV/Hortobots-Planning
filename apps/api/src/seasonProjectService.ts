@@ -92,14 +92,18 @@ export function createDefaultSeasonProject(): SeasonProjectData {
             {
               id: 'att-prototipo',
               name: 'Protótipo físico The Beezy Box (TBB)',
+              kind: 'image',
+              mime: 'image/jpeg',
               url: '/bioglow/season-project/prototipo-beezy-box.jpg',
-              type: 'image'
+              uploadedAt: now
             },
             {
               id: 'att-equipe',
               name: 'Equipe SESI Hortobots FLL',
+              kind: 'image',
+              mime: 'image/jpeg',
               url: '/bioglow/season-project/equipe-hortobots.jpg',
-              type: 'image'
+              uploadedAt: now
             }
           ]
         },
@@ -125,14 +129,18 @@ export function createDefaultSeasonProject(): SeasonProjectData {
             {
               id: 'att-unesp',
               name: 'Validação acadêmica na UNESP',
+              kind: 'image',
+              mime: 'image/jpeg',
               url: '/bioglow/season-project/validacao-unesp.jpg',
-              type: 'image'
+              uploadedAt: now
             },
             {
               id: 'att-sesi',
               name: 'Validação técnica com especialista',
+              kind: 'image',
+              mime: 'image/jpeg',
               url: '/bioglow/season-project/validacao-especialista-sesi.jpg',
-              type: 'image'
+              uploadedAt: now
             }
           ]
         },
@@ -148,8 +156,10 @@ export function createDefaultSeasonProject(): SeasonProjectData {
             {
               id: 'att-grafico',
               name: 'Comparativo Diário de Visitação (22/11 a 28/11)',
+              kind: 'image',
+              mime: 'image/webp',
               url: '/bioglow/season-project/grafico-comparativo-250hz.webp',
-              type: 'image'
+              uploadedAt: now
             }
           ]
         }
@@ -158,94 +168,150 @@ export function createDefaultSeasonProject(): SeasonProjectData {
     tests: [
       {
         id: 'test-22-11',
-        title: 'Dia 1 — Dom (22/11) · Ensaio Piloto e Simulação',
         date: '2026-11-22',
+        time: '06:00–18:00',
+        title: 'Dia 1 — Dom (22/11) · Ensaio Piloto e Simulação',
+        description: 'Ensaio piloto (11,56/min ligado vs 6,48/min desligado) e 1º dia da janela 06:00–18:00.',
         weather: 'Sol',
         temperatureC: 26,
         humidityPct: 62,
         windKmh: 8,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 1379,
-        appearancesWithBuzzer: 2564,
-        notes: 'Ensaio piloto (11,56/min ligado vs 6,48/min desligado) e 1º dia da janela 06:00–18:00 (7,12/m vs 3,83/m).'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 2564,
+        beeAppearancesBuzzerOn: 2564,
+        beeAppearancesBuzzerOff: 1379,
+        notes: 'Taxa de 7,12/min com buzzer 250 Hz ligado vs 3,83/min no controle desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       },
       {
         id: 'test-23-11',
-        title: 'Dia 2 — Seg (23/11)',
         date: '2026-11-23',
+        time: '06:00–18:00',
+        title: 'Dia 2 — Seg (23/11)',
+        description: 'Comparativo diário em ciclos alternados de 15/15 min.',
         weather: 'Sol',
         temperatureC: 28,
         humidityPct: 58,
         windKmh: 9,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 1473,
-        appearancesWithBuzzer: 2791,
-        notes: 'Taxa de 7,75/min com buzzer 250 Hz ligado vs 4,09/min no controle desligado.'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 2791,
+        beeAppearancesBuzzerOn: 2791,
+        beeAppearancesBuzzerOff: 1473,
+        notes: 'Taxa de 7,75/min com buzzer 250 Hz ligado vs 4,09/min no controle desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       },
       {
         id: 'test-24-11',
-        title: 'Dia 3 — Ter (24/11)',
         date: '2026-11-24',
+        time: '06:00–18:00',
+        title: 'Dia 3 — Ter (24/11)',
+        description: 'Pico semanal de visitação registrada.',
         weather: 'Sol',
         temperatureC: 28,
         humidityPct: 55,
         windKmh: 7,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 1706,
-        appearancesWithBuzzer: 3161,
-        notes: 'Pico semanal de visitação: 8,78/min com buzzer ligado vs 4,74/min desligado.'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 3161,
+        beeAppearancesBuzzerOn: 3161,
+        beeAppearancesBuzzerOff: 1706,
+        notes: 'Taxa de 8,78/min com buzzer ligado vs 4,74/min desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       },
       {
         id: 'test-25-11',
-        title: 'Dia 4 — Qua (25/11)',
         date: '2026-11-25',
+        time: '06:00–18:00',
+        title: 'Dia 4 — Qua (25/11)',
+        description: 'Comparativo diário em ciclos alternados de 15/15 min.',
         weather: 'Sol',
         temperatureC: 26,
         humidityPct: 60,
         windKmh: 10,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 1585,
-        appearancesWithBuzzer: 2904,
-        notes: 'Taxa de 8,07/min com buzzer ligado vs 4,40/min desligado.'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 2904,
+        beeAppearancesBuzzerOn: 2904,
+        beeAppearancesBuzzerOff: 1585,
+        notes: 'Taxa de 8,07/min com buzzer ligado vs 4,40/min desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       },
       {
         id: 'test-26-11',
-        title: 'Dia 5 — Qui (26/11)',
         date: '2026-11-26',
+        time: '06:00–18:00',
+        title: 'Dia 5 — Qui (26/11)',
+        description: 'Dia nublado com menor atividade geral, mantendo vantagem com 250 Hz.',
         weather: 'Nublado',
         temperatureC: 23,
         humidityPct: 74,
         windKmh: 12,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 937,
-        appearancesWithBuzzer: 1825,
-        notes: 'Dia nublado com menor atividade geral, mantendo vantagem com 250 Hz (5,07/min vs 2,60/min).'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 1825,
+        beeAppearancesBuzzerOn: 1825,
+        beeAppearancesBuzzerOff: 937,
+        notes: 'Taxa de 5,07/min com buzzer ligado vs 2,60/min desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       },
       {
         id: 'test-27-11',
-        title: 'Dia 6 — Sex (27/11)',
         date: '2026-11-27',
+        time: '06:00–18:00',
+        title: 'Dia 6 — Sex (27/11)',
+        description: 'Comparativo diário em ciclos alternados de 15/15 min.',
         weather: 'Sol',
         temperatureC: 25,
         humidityPct: 61,
         windKmh: 8,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 1352,
-        appearancesWithBuzzer: 2551,
-        notes: 'Taxa de 7,09/min com buzzer ligado vs 3,76/min desligado.'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 2551,
+        beeAppearancesBuzzerOn: 2551,
+        beeAppearancesBuzzerOff: 1352,
+        notes: 'Taxa de 7,09/min com buzzer ligado vs 3,76/min desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       },
       {
         id: 'test-28-11',
-        title: 'Dia 7 — Sáb (28/11)',
         date: '2026-11-28',
+        time: '06:00–18:00',
+        title: 'Dia 7 — Sáb (28/11)',
+        description: 'Encerramento da semana (+87,13% na média semanal com 250 Hz).',
         weather: 'Sol',
         temperatureC: 27,
         humidityPct: 57,
         windKmh: 7,
-        buzzerState: 'ambos',
-        appearancesWithoutBuzzer: 1659,
-        appearancesWithBuzzer: 3087,
-        notes: 'Encerramento da semana: 8,57/min com buzzer ligado vs 4,61/min desligado (+87,13% na média semanal).'
+        buzzerActive: true,
+        frequencyHz: 250,
+        beeAppearances: 3087,
+        beeAppearancesBuzzerOn: 3087,
+        beeAppearancesBuzzerOff: 1659,
+        notes: 'Taxa de 8,57/min com buzzer ligado vs 4,61/min desligado.',
+        attachments: [],
+        createdBy: 'sistema',
+        createdAt: now,
+        updatedAt: now
       }
     ]
   };
