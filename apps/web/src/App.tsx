@@ -51,7 +51,6 @@ import { TeamPortalFrame } from './TeamPortalFrame';
 import { useOverlayAccessibility } from './useOverlayAccessibility';
 import { SESI_BIOGLOW_PORTAL } from './teamPortals';
 import { API, api } from './client';
-import { BannerStudio } from './BannerStudio';
 import { MentorSettings } from './MentorSettings';
 import { AdminPanel } from './AdminPanel';
 import { FeedbackThread } from './FeedbackThread';
@@ -366,7 +365,6 @@ function Home({ onLogout }: { onLogout: () => void }) {
   const user = useCurrentUser();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [showRecordsTeams, setShowRecordsTeams] = useState(false);
-  const [showBannerTeams, setShowBannerTeams] = useState(false);
 
   return (
     <main className="cover page-transition">
@@ -483,53 +481,6 @@ function Home({ onLogout }: { onLogout: () => void }) {
                   >
                     <span className="team-dot obr-dot" />
                     <span className="team-name">Hortobots OBR</span>
-                    <small>OBR</small>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            {/* 4. Banner A × B (simplificado em 1 botão com expansão para as 3 equipes) */}
-            <div className="home-drawer-group">
-              <button
-                type="button"
-                className={`home-drawer-link home-drawer-expandable ${showBannerTeams ? 'expanded' : ''}`}
-                onClick={() => setShowBannerTeams(prev => !prev)}
-                aria-expanded={showBannerTeams}
-              >
-                <div className="drawer-link-left">
-                  <LayoutTemplate size={20} />
-                  <span>BANNER A × B</span>
-                </div>
-                {showBannerTeams ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-              </button>
-              {showBannerTeams && (
-                <div className="home-drawer-sublist">
-                  <Link
-                    to="/fll/banner"
-                    className="drawer-sublink team-sub-fll"
-                    onClick={() => setDrawerOpen(false)}
-                  >
-                    <span className="team-dot fll-dot" />
-                    <span className="team-name">Banner SESI Hortobots</span>
-                    <small>FLL</small>
-                  </Link>
-                  <Link
-                    to="/underconstruction/banner"
-                    className="drawer-sublink team-sub-under"
-                    onClick={() => setDrawerOpen(false)}
-                  >
-                    <span className="team-dot under-dot" />
-                    <span className="team-name">Banner Under</span>
-                    <small>FLL</small>
-                  </Link>
-                  <Link
-                    to="/obr/banner"
-                    className="drawer-sublink team-sub-obr"
-                    onClick={() => setDrawerOpen(false)}
-                  >
-                    <span className="team-dot obr-dot" />
-                    <span className="team-name">Banner Hortobots OBR</span>
                     <small>OBR</small>
                   </Link>
                 </div>
@@ -665,7 +616,6 @@ function SideMenu({ mod }: { mod: string }) {
             <Link to={`/${mod}/registros`}><List />REGISTROS</Link>
             {user && canWrite && <Link to={`/${mod}/testes`}><ChartNoAxesCombined />SIMULAÇÕES E TESTES</Link>}
             <Link to={`/${mod}/testes-salvos`}><List />TESTES SALVOS</Link>
-            {user && <Link to={`/${mod}/banner`}><LayoutTemplate />BANNER A × B</Link>}
             {notebook.key === 'fll' && <Link to={SESI_BIOGLOW_PORTAL.route}><Leaf />PORTAL BIOGLOW</Link>}
             {!user && <Link to="/login"><LogIn />ENTRAR / LOGIN</Link>}
           </nav>
@@ -723,7 +673,6 @@ function Hub() {
             </Link>
           )}
         </div>
-        {user && <Link className="hub-banner-link" to={`/${mod}/banner`}><LayoutTemplate /> Criar ou consultar Banner A × B</Link>}
       </section>
     </Shell>
   );
@@ -2765,13 +2714,6 @@ function TestView() {
   </main></Shell>;
 }
 
-function BannerPage() {
-  const notebook = useNotebook();
-  const user = useCurrentUser();
-  if (!user) return <Navigate to="/login" replace />;
-  return <Shell><BannerStudio teamKey={notebook.key} user={user} /></Shell>;
-}
-
 const delay = (durationMs: number): Promise<void> =>
   new Promise(resolve => window.setTimeout(resolve, durationMs));
 
@@ -3083,7 +3025,6 @@ export function App() {
           <Route path="/:mod/testes" element={<Tests key={location.pathname} />} />
           <Route path="/:mod/testes/editar/:id" element={<Tests key={location.pathname} isEdit />} />
           <Route path="/:mod/testes-salvos" element={<SavedTests key={location.pathname} />} />
-          <Route path="/:mod/banner" element={<BannerPage key={location.pathname} />} />
           <Route path="/:mod/teste/:id" element={<TestView key={location.pathname} />} />
           <Route path="/:mod/registro/:id" element={<RecordView key={location.pathname} />} />
           <Route path="*" element={<Home onLogout={handleLogout} />} />
