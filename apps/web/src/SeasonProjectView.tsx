@@ -855,11 +855,6 @@ export function SeasonProjectView({ user }: { user: AccountUser | null }) {
                       <header className="sp-section-head">
                         <div>
                           <h2>{sec.title}</h2>
-                          {sec.status === 'em_aberto' && (
-                            <span className="sp-badge-open">
-                              <AlertCircle size={13} /> Área em aberto — aguardando dados da equipe
-                            </span>
-                          )}
                         </div>
                         {canEdit && (
                           <div className="sp-section-actions">
@@ -883,12 +878,6 @@ export function SeasonProjectView({ user }: { user: AccountUser | null }) {
                           </div>
                         )}
                       </header>
-
-                      {sec.status === 'em_aberto' && sec.openNote && (
-                        <div className="sp-open-box">
-                          <strong>Pendência registrada:</strong> {sec.openNote}
-                        </div>
-                      )}
 
                       <div className="sp-section-body">
                         {sec.body.split('\n').map((para, idx) =>

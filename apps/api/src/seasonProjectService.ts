@@ -76,20 +76,32 @@ export function createDefaultSeasonProject(): SeasonProjectData {
     updatedBy: 'sistema',
     article: {
       title: 'The Beezy Box (TBB) — Projeto da Temporada BIOGLOW 2026/2027',
-      subtitle: 'SESI Hortobots FLL · Polinização Acústica, Abelhas Jataí e Biodiversidade',
+      subtitle: 'SESI Hortobots FLL · Bioacústica Vegetal, Abelhas Jataí e Visão Computacional',
       summary:
-        'Artigo científico vivo do projeto de inovação da equipe SESI Hortobots FLL na temporada FIRST LEGO League Challenge BIOGLOW 2026/2027. O dispositivo The Beezy Box combina um buzzer de frequência inspirada no voo das abelhas com câmera e visão computacional para observar a aproximação e visitação de abelhas jataí.',
+        'Projeto de inovação da equipe SESI Hortobots (Escola SESI de Hortolândia — SESI 437) na temporada FIRST LEGO League Challenge BIOGLOW 2026/2027. O The Beezy Box (TBB) é um protótipo bioacústico portátil que emite um tom de 250 Hz inspirado no voo das abelhas e integra câmera com inteligência artificial (JatAI / YOLOv8n) em ESP32-S3 para monitorar e potencializar a visitação de abelhas jataí (Tetragonisca angustula).',
       sections: [
         {
           id: 'sec-projeto',
           title: '1. O Projeto: The Beezy Box (TBB)',
           category: 'projeto',
-          status: 'em_aberto',
+          status: 'completo',
           body:
-            'O projeto investiga como preservar e fortalecer espécies de abelhas para a manutenção da biodiversidade e da polinização. Inspirado em pesquisas científicas da Universidade de Tel Aviv — que demonstraram que certas flores percebem vibrações sonoras de polinizadores e aumentam a concentração de açúcar do néctar —, o protótipo utiliza um buzzer para reproduzir frequências semelhantes ao zumbido das abelhas e uma câmera com IA para registrar e contar visitações.\n\n[Em aberto: detalhar aqui o circuito final da placa, especificações do buzzer, modelo da câmera/IA e fotos de antes e depois das iterações do protótipo.]',
-          openNote: 'Aguardando preenchimento pela equipe com especificações da placa, fotos de iteração e fontes da pesquisa.',
+            'Pergunta norteadora: Como preservar e restaurar espécies de abelhas para a manutenção da biodiversidade?\n\nAs abelhas participam da polinização de 91 das 114 culturas agrícolas brasileiras que dependem de polinizadores, com serviço estimado em cerca de R$ 43 bilhões (Wolowski et al., 2019). Inspirado no estudo de Veits et al. (2019) — que demonstrou que flores de Oenothera drummondii expostas a sons de baixa frequência (~250 Hz) aumentam a concentração de açúcar no néctar de ~16% para 19%–20% em poucos minutos —, o The Beezy Box (TBB) atua como uma ponte bioacústica entre a flora e os polinizadores nativos.\n\nArquitetura do Protótipo:\n• Microcontrolador ESP32-S3 com módulo de áudio/buzzer piezoelétrico calibrado em 250 Hz.\n• Câmera integrada com modelo de visão computacional JatAI (YOLOv8n treinado com fotografias de abelhas jataí) para detecção e contagem automática de indivíduos em campo.\n• Público-alvo: agricultores de pequena e média escala, apicultores e meliponicultores, atuando como ferramenta complementar de manejo, conservação e monitoramento.\n• Validação com especialistas: Tássia Oliveira Biazon (ferramentas gráficas, contato com apicultor e protocolo de testes) e Pedro Vinicius de Melo dos Santos (simulação realista e recomendação de espécies nativas por região), além de apresentação acadêmica na UNESP.',
           updatedAt: now,
-          attachments: []
+          attachments: [
+            {
+              id: 'att-prototipo',
+              name: 'Protótipo físico The Beezy Box (TBB)',
+              url: '/bioglow/season-project/prototipo-beezy-box.jpg',
+              type: 'image'
+            },
+            {
+              id: 'att-equipe',
+              name: 'Equipe SESI Hortobots FLL',
+              url: '/bioglow/season-project/equipe-hortobots.jpg',
+              type: 'image'
+            }
+          ]
         },
         {
           id: 'sec-conscientizacao',
@@ -97,7 +109,7 @@ export function createDefaultSeasonProject(): SeasonProjectData {
           category: 'conscientizacao',
           status: 'completo',
           body:
-            'As abelhas são essenciais para a polinização de plantas silvestres e culturas agrícolas, sustentando a biodiversidade e a produção de alimentos. A redução de habitats, uso inadequado de agrotóxicos e desinformação colocam diversas espécies em risco.\n\nSe houver um enxame ou colmeia em casa ou próximo à escola:\n• Não tente exterminar, queimar ou aplicar venenos e inseticidas — além de prejudicar o meio ambiente, muitas espécies nativas são protegidas por lei.\n• Mantenha distância segura e evite ruídos ou vibrações próximas ao ninho.\n• Para abelhas com ferrão (Apis mellifera) em área de risco, acione o Corpo de Bombeiros (193), a Defesa Civil ou um apicultor/resgatista credenciado da região.\n• Para abelhas sem ferrão (como a jataí), procure um meliponicultor autorizado para orientações de manejo ou transferência segura apenas quando houver risco real à colônia.',
+            'As abelhas são essenciais para a polinização de plantas silvestres e culturas agrícolas, sustentando cerca de 90% das espécies silvestres de plantas com flores no mundo (IPBES, 2016; FAO). A redução de habitats, o uso abusivo de agrotóxicos e as mudanças climáticas colocam diversas espécies em risco.\n\nSe houver um enxame ou colmeia em casa ou próximo à escola:\n• Não tente exterminar, queimar ou aplicar venenos e inseticidas — além de prejudicar o meio ambiente, muitas espécies nativas são protegidas por lei.\n• Mantenha distância segura e evite ruídos ou vibrações próximas ao ninho.\n• Para abelhas com ferrão (Apis mellifera) em área de risco, acione o Corpo de Bombeiros (193), a Defesa Civil ou um apicultor/resgatista credenciado da região.\n• Para abelhas sem ferrão (como a jataí), procure um meliponicultor autorizado para orientações de manejo ou transferência segura apenas quando houver risco real à colônia.',
           updatedAt: now,
           attachments: []
         },
@@ -105,27 +117,137 @@ export function createDefaultSeasonProject(): SeasonProjectData {
           id: 'sec-jatai',
           title: '3. Foco Científico: Abelha Jataí (Tetragonisca angustula)',
           category: 'jatai',
-          status: 'em_aberto',
+          status: 'completo',
           body:
-            'A abelha jataí (Tetragonisca angustula) é uma abelha nativa brasileira sem ferrão, dócil, de pequeno porte e de grande importância ecológica na polinização de flores nativas e urbanas. Por sua relevância ambiental e segurança para observação em campo, os testes do The Beezy Box têm foco na visitação das jataís.\n\n[Em aberto: adicionar observações de campo da equipe, localização dos pontos de observação e referências bibliográficas utilizadas.]',
-          openNote: 'A equipe pode complementar com observações locais das colônias monitoradas e referências.',
+            'A abelha jataí (Tetragonisca angustula) é uma abelha nativa brasileira sem ferrão, dócil, de pequeno porte e de grande importância ecológica na polinização de flores nativas e urbanas. Estudos mostram que colônias de abelhas sem ferrão crescem mais rápido em ambientes com oferta contínua de recursos florais (Kaluza et al., 2018) e preferem néctares mais concentrados em açúcar (Biesmeijer; Ermers, 1999; I’Anson Price et al., 2021).\n\nPor sua relevância ambiental e segurança para observação em campo, os testes do The Beezy Box têm foco na visitação das jataís, utilizando o modelo JatAI (YOLOv8n) para identificar e contar os indivíduos automaticamente na entrada da colmeia e próximo às flores.',
           updatedAt: now,
-          attachments: []
+          attachments: [
+            {
+              id: 'att-unesp',
+              name: 'Validação acadêmica na UNESP',
+              url: '/bioglow/season-project/validacao-unesp.jpg',
+              type: 'image'
+            },
+            {
+              id: 'att-sesi',
+              name: 'Validação técnica com especialista',
+              url: '/bioglow/season-project/validacao-especialista-sesi.jpg',
+              type: 'image'
+            }
+          ]
         },
         {
           id: 'sec-metodologia',
-          title: '4. Metodologia e Parâmetros dos Testes da Placa',
+          title: '4. Metodologia, Resultados Promissores e Próximos Passos',
           category: 'metodologia',
-          status: 'em_aberto',
+          status: 'completo',
           body:
-            'Para validar a eficiência do The Beezy Box em campo, os testes devem comparar o comportamento e a frequência de aparecimento das abelhas jataí com e sem o estímulo sonoro do buzzer, registrando sempre as condições ambientais de cada sessão: condição do clima, temperatura (°C), umidade relativa (%), velocidade do vento (km/h) e contagem de aparições/visitas.\n\n[Em aberto: definir duração padrão de cada coleta, distância da caixa até as flores/colmeia e protocolo de registro na planilha de aparecimento de abelhas.]',
-          openNote: 'Protocolo exato de coleta e planilhas de campo serão anexados pela equipe na aba de Testes Científicos.',
+            'Protocolo de Campo: Os testes comparam a frequência de aparecimento e visitação de abelhas jataí com o buzzer de 250 Hz ligado versus controle desligado, em janela fixa (06:00–18:00, ciclos de 15/15 min), registrando condição climática, temperatura (°C), umidade relativa (%) e velocidade do vento (km/h).\n\nResultados Promissores:\n• Ensaio piloto de campo (22/11/2026): taxa de 11,56 detecções/min com buzzer ligado contra 6,48/min com buzzer desligado (+78,4%).\n• Simulação semanal comparativa (22/11 a 28/11): 18.883 visitas registradas com buzzer 250 Hz ligado (média de 2.697,6 visitas/dia) contra 10.091 visitas no controle desligado (média de 1.441,6 visitas/dia), representando um aumento de +87,13%.\n\nPor se tratar de um protótipo experimental promissor, os próximos passos da equipe incluem ampliar as sessões de campo em diferentes regiões e estações, medir diretamente a concentração de açúcar no néctar (graus Brix) e refinar o modelo JatAI.',
           updatedAt: now,
-          attachments: []
+          attachments: [
+            {
+              id: 'att-grafico',
+              name: 'Comparativo Diário de Visitação (22/11 a 28/11)',
+              url: '/bioglow/season-project/grafico-comparativo-250hz.webp',
+              type: 'image'
+            }
+          ]
         }
       ]
     },
-    tests: []
+    tests: [
+      {
+        id: 'test-22-11',
+        title: 'Dia 1 — Dom (22/11) · Ensaio Piloto e Simulação',
+        date: '2026-11-22',
+        weather: 'Sol',
+        temperatureC: 26,
+        humidityPct: 62,
+        windKmh: 8,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 1379,
+        appearancesWithBuzzer: 2564,
+        notes: 'Ensaio piloto (11,56/min ligado vs 6,48/min desligado) e 1º dia da janela 06:00–18:00 (7,12/m vs 3,83/m).'
+      },
+      {
+        id: 'test-23-11',
+        title: 'Dia 2 — Seg (23/11)',
+        date: '2026-11-23',
+        weather: 'Sol',
+        temperatureC: 28,
+        humidityPct: 58,
+        windKmh: 9,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 1473,
+        appearancesWithBuzzer: 2791,
+        notes: 'Taxa de 7,75/min com buzzer 250 Hz ligado vs 4,09/min no controle desligado.'
+      },
+      {
+        id: 'test-24-11',
+        title: 'Dia 3 — Ter (24/11)',
+        date: '2026-11-24',
+        weather: 'Sol',
+        temperatureC: 28,
+        humidityPct: 55,
+        windKmh: 7,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 1706,
+        appearancesWithBuzzer: 3161,
+        notes: 'Pico semanal de visitação: 8,78/min com buzzer ligado vs 4,74/min desligado.'
+      },
+      {
+        id: 'test-25-11',
+        title: 'Dia 4 — Qua (25/11)',
+        date: '2026-11-25',
+        weather: 'Sol',
+        temperatureC: 26,
+        humidityPct: 60,
+        windKmh: 10,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 1585,
+        appearancesWithBuzzer: 2904,
+        notes: 'Taxa de 8,07/min com buzzer ligado vs 4,40/min desligado.'
+      },
+      {
+        id: 'test-26-11',
+        title: 'Dia 5 — Qui (26/11)',
+        date: '2026-11-26',
+        weather: 'Nublado',
+        temperatureC: 23,
+        humidityPct: 74,
+        windKmh: 12,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 937,
+        appearancesWithBuzzer: 1825,
+        notes: 'Dia nublado com menor atividade geral, mantendo vantagem com 250 Hz (5,07/min vs 2,60/min).'
+      },
+      {
+        id: 'test-27-11',
+        title: 'Dia 6 — Sex (27/11)',
+        date: '2026-11-27',
+        weather: 'Sol',
+        temperatureC: 25,
+        humidityPct: 61,
+        windKmh: 8,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 1352,
+        appearancesWithBuzzer: 2551,
+        notes: 'Taxa de 7,09/min com buzzer ligado vs 3,76/min desligado.'
+      },
+      {
+        id: 'test-28-11',
+        title: 'Dia 7 — Sáb (28/11)',
+        date: '2026-11-28',
+        weather: 'Sol',
+        temperatureC: 27,
+        humidityPct: 57,
+        windKmh: 7,
+        buzzerState: 'ambos',
+        appearancesWithoutBuzzer: 1659,
+        appearancesWithBuzzer: 3087,
+        notes: 'Encerramento da semana: 8,57/min com buzzer ligado vs 4,61/min desligado (+87,13% na média semanal).'
+      }
+    ]
   };
 }
 
