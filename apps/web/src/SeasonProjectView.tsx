@@ -90,62 +90,304 @@ function resolveMediaUrl(url: string): string {
   return `${API}${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
+const DEFAULT_SEASON_PROJECT_NOW = '2026-12-12T17:00:00.000Z';
+
 const DEFAULT_SEASON_PROJECT: SeasonProjectData = {
-  version: 1,
-  updatedAt: new Date().toISOString(),
+  version: 2,
+  updatedAt: DEFAULT_SEASON_PROJECT_NOW,
   updatedBy: 'sistema',
   article: {
-    title: 'The Beezy Box (TBB) — Projeto da Temporada BIOGLOW 2026/2027',
-    subtitle: 'SESI Hortobots FLL · Polinização Acústica, Abelhas Jataí e Biodiversidade',
+    title: 'The Beezy Box (TBB) — Desenvolvimento de uma Tecnologia Bioacústica Experimental',
+    subtitle: 'SESI Hortobots FLL (SESI 437) · Bioacústica Vegetal, Abelhas Jataí e Visão Computacional',
     summary:
-      'Artigo científico vivo do projeto de inovação da equipe SESI Hortobots FLL na temporada FIRST LEGO League Challenge BIOGLOW 2026/2027. O dispositivo The Beezy Box combina um buzzer de frequência inspirada no voo das abelhas com câmera e visão computacional para observar a aproximação e visitação de abelhas jataí.',
+      'Como podemos preservar e restaurar espécies de abelhas para a manutenção da biodiversidade? O The Beezy Box (TBB) é um dispositivo experimental criado pela equipe SESI Hortobots (Escola SESI de Hortolândia) para a temporada FIRST LEGO League Challenge BIOGLOW 2026/2027. Combinando estímulo acústico de 250 Hz em ESP32-S3 e câmera com inteligência artificial (JatAI / YOLOv8n), o projeto monitora e investiga a resposta de abelhas jataí (Tetragonisca angustula). No ensaio piloto de campo (22/11/2026), a taxa foi de 11,56 abelhas/min com buzzer ligado contra 6,48/min desligado (+78,4%); na simulação semanal (22 a 28/11), projetou-se +87,13% de registros.',
     sections: [
       {
-        id: 'sec-projeto',
-        title: '1. O Projeto: The Beezy Box (TBB)',
+        id: 'sec-introducao',
+        title: '1. Resumo e Introdução: A Pergunta e a Ideia',
         category: 'projeto',
-        status: 'em_aberto',
+        status: 'completo',
         body:
-          'O projeto investiga como preservar e fortalecer espécies de abelhas para a manutenção da biodiversidade e da polinização. Inspirado em pesquisas científicas da Universidade de Tel Aviv — que demonstraram que certas flores percebem vibrações sonoras de polinizadores e aumentam a concentração de açúcar do néctar —, o protótipo utiliza um buzzer para reproduzir frequências semelhantes ao zumbido das abelhas e uma câmera com IA para registrar e contar visitações.\n\n[Em aberto: detalhar aqui o circuito final da placa, especificações do buzzer, modelo da câmera/IA e fotos de antes e depois das iterações do protótipo.]',
-        openNote: 'Aguardando preenchimento pela equipe com especificações da placa, fotos de iteração e fontes da pesquisa.',
-        updatedAt: new Date().toISOString(),
+          'Pergunta norteadora: Como podemos preservar e restaurar espécies de abelhas para a manutenção da biodiversidade?\n\nAs abelhas são os polinizadores mais importantes das lavouras brasileiras: participam da polinização de 91 das 114 culturas que dependem de polinizadores e são as únicas responsáveis por 74 delas, com serviço estimado em cerca de R$ 43 bilhões em 2018 (Wolowski et al., 2019). No mundo, cerca de 90% das espécies silvestres de plantas com flores dependem de animais para se reproduzir (IPBES, 2016; FAO). Ao mesmo tempo, sofrem com desmatamento, uso abusivo de agrotóxicos (mais de 500 milhões de abelhas mortas no Brasil nos últimos cinco anos) e mudanças climáticas.\n\nPreservar espécies de abelhas exige reduzir essas ameaças; restaurá-las exige também garantir alimento. Estudos mostram que colônias de abelhas sem ferrão crescem mais rápido em ambientes com oferta contínua de recursos florais (Kaluza et al., 2018) e preferem néctares mais concentrados em açúcar (Biesmeijer; Ermers, 1999; I’Anson Price et al., 2021).\n\nBase Científica: Veits et al. (2019) demonstraram que flores de Oenothera drummondii expostas ao som do voo de abelhas (ou a sons sintéticos de frequência semelhante) vibram e produzem néctar mais doce em três minutos (19% a 20% de açúcar contra 16% no silêncio). O The Beezy Box (TBB) explora essa lacuna de forma aplicada em campo, sendo concebido como ferramenta complementar de manejo, conservação e monitoramento para agricultores de pequena e média escala, apicultores e meliponicultores.',
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
+        attachments: [
+          {
+            id: 'att-equipe',
+            name: 'Equipe SESI Hortobots FLL — Técnico, mentor e integrantes',
+            kind: 'image',
+            mime: 'image/jpeg',
+            url: '/bioglow/season-project/equipe-hortobots.jpg',
+            uploadedAt: DEFAULT_SEASON_PROJECT_NOW
+          }
+        ]
+      },
+      {
+        id: 'sec-materiais',
+        title: '2. Materiais e Métodos: O Dispositivo e a Arquitetura',
+        category: 'metodologia',
+        status: 'completo',
+        body:
+          '2.1 Hardware e Estrutura Física:\n• Caixa protótipo impressa em 3D com tampa deslizante e aberturas laterais para ventilação, emissão acústica e posicionamento da câmera.\n• Microcontrolador ESP32-S3 responsável por controlar o buzzer piezoelétrico (frequência alvo de 250 Hz), gerenciar a câmera e criar uma rede Wi-Fi local.\n• Alimentação portátil voltada para operação em campo.\n\n2.2 Inteligência Artificial JatAI (YOLOv8n):\n• A detecção e a contagem automática de abelhas jataí (Tetragonisca angustula) são realizadas em computador local conectado à rede Wi-Fi do ESP32-S3.\n• O modelo YOLOv8n (JatAI) foi treinado pela própria equipe com fotografias de abelhas jataí, registrando as detecções, quantidade por quadro, presença do tubo de entrada e nível de confiança em planilhas CSV (abelhas_buzzer_ligado.csv e abelhas_buzzer_desligado.csv).\n\n2.3 Ensaio Piloto e Simulação 3D:\n• Ensaio piloto realizado em 22/11/2026 (dia ensolarado, 26 °C, entre 13h50 e 14h29) em colmeia de jataí, comparando controle desligado (32,87 min) e buzzer ligado a 250 Hz (22,23 min).\n• A partir desses dados medidos, a equipe programou uma simulação 3D para projetar uma semana completa (22 a 28/11/2026, das 6h às 18h, em ciclos alternados de 15 min ligado e 15 min desligado).',
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
+        attachments: [
+          {
+            id: 'att-prototipo',
+            name: 'Protótipo físico The Beezy Box (TBB) impresso em 3D',
+            kind: 'image',
+            mime: 'image/jpeg',
+            url: '/bioglow/season-project/prototipo-beezy-box.jpg',
+            uploadedAt: DEFAULT_SEASON_PROJECT_NOW
+          }
+        ]
+      },
+      {
+        id: 'sec-resultados',
+        title: '3. Resultados e Discussão (Tabelas 1 e 2)',
+        category: 'resultados',
+        status: 'completo',
+        body:
+          'Tabela 1 — Ensaio Piloto de Campo (22/11/2026 — dados medidos pela equipe):\n• Janela registrada: Controle 13:56–14:29 (32,87 min) | Buzzer 250 Hz 13:50–14:12 (22,23 min)\n• Total de registros: 189 (controle) vs. 220 (ligado, +16,4%)\n• Total de abelhas contabilizadas: 213 (controle) vs. 257 (ligado, +20,7%)\n• Registros por minuto: 5,75/min (controle) vs. 9,90/min (ligado, +72,2%)\n• Abelhas por minuto: 6,48/min (controle) vs. 11,56/min (ligado, +78,4%)\n• Registros com mais de 1 abelha: 23 (12,2%) vs. 33 (15,0%, +2,8 p.p.) | Máximo por quadro: 3 vs. 4\n• Registros com tubo visível: 97 (51,3%) vs. 89 (40,5%, −10,8 p.p.)\n• Confiança média do modelo: 17,55% (controle) vs. 17,49% (ligado, −0,06 p.p.) — indicando estabilidade do detector.\n\nTabela 2 — Simulação Semanal (22 a 28/11/2026, janela 06:00–18:00, ciclos 15/15 min):\n• 22/11 (Dom · Sol, 26 °C): 2.564 ligado vs. 1.379 controle (razão 1,86 | +85,9%)\n• 23/11 (Seg · Sol, 28 °C): 2.791 ligado vs. 1.473 controle (razão 1,89 | +89,5%)\n• 24/11 (Ter · Sol, 28 °C): 3.161 ligado vs. 1.706 controle (razão 1,85 | +85,3%)\n• 25/11 (Qua · Sol, 26 °C): 2.904 ligado vs. 1.585 controle (razão 1,83 | +83,2%)\n• 26/11 (Qui · Nublado, 23 °C): 1.825 ligado vs. 937 controle (razão 1,95 | +94,8%)\n• 27/11 (Sex · Sol, 25 °C): 2.551 ligado vs. 1.352 controle (razão 1,89 | +88,7%)\n• 28/11 (Sáb · Sol, 27 °C): 3.087 ligado vs. 1.659 controle (razão 1,86 | +86,1%)\n• TOTAL: 18.883 ligado vs. 10.091 controle | MÉDIA DIÁRIA: 2.697,6 vs. 1.441,6 (razão 1,87 | +87,13%)\n\nDiscussão: Os resultados são preliminares e promissores — indicam aumento expressivo nas detecções durante o estímulo de 250 Hz, servindo como base sólida para novos ciclos experimentais com medição direta do açúcar no néctar.',
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
+        attachments: [
+          {
+            id: 'att-grafico',
+            name: 'Comparativo Diário de Visitação, Taxa/Min e Média — Simulação BioGlow (22/11 a 28/11)',
+            kind: 'image',
+            mime: 'image/webp',
+            url: '/bioglow/season-project/grafico-comparativo-250hz.webp',
+            uploadedAt: DEFAULT_SEASON_PROJECT_NOW
+          }
+        ]
+      },
+      {
+        id: 'sec-conclusao',
+        title: '4. Conclusão e Próximos Passos Científicos',
+        category: 'resultados',
+        status: 'completo',
+        body:
+          'O The Beezy Box não propõe uma solução única, e sim uma peça estratégica: investigar se um estímulo bioacústico de baixa frequência (250 Hz) favorece a atividade de polinizadores nativos, acompanhado por um sistema automatizado acessível de monitoramento.\n\nNo ensaio piloto, a taxa de abelhas jataí detectadas foi 78,4% maior com o buzzer ligado, e a simulação semanal projetou diferença de mesma ordem (+87,13%).\n\nPróximos passos planejados pela equipe:\n1. Repetir o ensaio por vários dias consecutivos, com ciclos alternados, ordem sorteada, múltiplas colmeias e aplicação de testes estatísticos.\n2. Medir o néctar e as visitas: comparar diretamente a concentração de açúcar (refratômetro / graus Brix) e a frequência de visitas florais com e sem som.\n3. Calibrar o estímulo acústico: medir a intensidade sonora em dB (o estudo de referência usou ~75 dB a 10 cm) e testar outras frequências, distâncias e espécies de plantas.\n4. Acompanhar a saúde, sobrevivência e reprodução das colônias ao longo do tempo e avaliar possíveis efeitos em outros organismos.',
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
         attachments: []
       },
       {
+        id: 'sec-validacoes',
+        title: '5. Validações com Especialistas e Equipe Hortobots',
+        category: 'jatai',
+        status: 'completo',
+        body:
+          'Validações presenciais com especialistas:\n• Tássia Oliveira Biazon (bióloga marinha — UNESP, reunião em 26/11/2026): indicou ferramentas para elaboração dos gráficos, forneceu o contato de um apicultor e auxiliou na definição de protocolos para testar o TBB.\n• Pedro Vinícius de Melo dos Santos (zoólogo — reunião em 23/11/2026): auxiliou na realização dos testes, sugerindo simular condições mais próximas da realidade. Após seu feedback, a equipe passou a considerar a região antes de recomendar uma espécie nativa.\n• Seminários escolares (15 e 17/09/2026): apresentação à comunidade escolar com coleta de opiniões por formulário.\n\nEquipe SESI Hortobots FLL (Escola SESI de Hortolândia — SESI 437):\n• Integrantes: Alice Haiter, Anna Clara Costa Alves, Lavínia da Costa Viana, Leandro de Oliveira Santos, Olavo Grolli de Souza Moraes, Paulo André de Oliveira Reis e Vitor Emanuel da Silva Nonato.\n• Mentor: Tiago Ferreira Gregório | Técnico: Everaldo de Jesus Leal Filho.',
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
+        attachments: [
+          {
+            id: 'att-unesp',
+            name: 'Tássia Oliveira Biazon — Bióloga Marinha (UNESP)',
+            kind: 'image',
+            mime: 'image/jpeg',
+            url: '/bioglow/season-project/validacao-unesp.jpg',
+            uploadedAt: DEFAULT_SEASON_PROJECT_NOW
+          },
+          {
+            id: 'att-sesi',
+            name: 'Pedro Vinícius de Melo dos Santos — Zoólogo (Validação Técnica)',
+            kind: 'image',
+            mime: 'image/jpeg',
+            url: '/bioglow/season-project/validacao-especialista-sesi.jpg',
+            uploadedAt: DEFAULT_SEASON_PROJECT_NOW
+          }
+        ]
+      },
+      {
         id: 'sec-conscientizacao',
-        title: '2. Conscientização: O que fazer se encontrar abelhas em casa?',
+        title: '6. Conscientização: O que fazer se encontrar abelhas em casa?',
         category: 'conscientizacao',
         status: 'completo',
         body:
           'As abelhas são essenciais para a polinização de plantas silvestres e culturas agrícolas, sustentando a biodiversidade e a produção de alimentos. A redução de habitats, uso inadequado de agrotóxicos e desinformação colocam diversas espécies em risco.\n\nSe houver um enxame ou colmeia em casa ou próximo à escola:\n• Não tente exterminar, queimar ou aplicar venenos e inseticidas — além de prejudicar o meio ambiente, muitas espécies nativas são protegidas por lei.\n• Mantenha distância segura e evite ruídos ou vibrações próximas ao ninho.\n• Para abelhas com ferrão (Apis mellifera) em área de risco, acione o Corpo de Bombeiros (193), a Defesa Civil ou um apicultor/resgatista credenciado da região.\n• Para abelhas sem ferrão (como a jataí), procure um meliponicultor autorizado para orientações de manejo ou transferência segura apenas quando houver risco real à colônia.',
-        updatedAt: new Date().toISOString(),
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
         attachments: []
       },
       {
-        id: 'sec-jatai',
-        title: '3. Foco Científico: Abelha Jataí (Tetragonisca angustula)',
+        id: 'sec-referencias',
+        title: '7. Fontes e Referências Bibliográficas',
         category: 'jatai',
-        status: 'em_aberto',
+        status: 'completo',
         body:
-          'A abelha jataí (Tetragonisca angustula) é uma abelha nativa brasileira sem ferrão, dócil, de pequeno porte e de grande importância ecológica na polinização de flores nativas e urbanas. Por sua relevância ambiental e segurança para observação em campo, os testes do The Beezy Box têm foco na visitação das jataís.\n\n[Em aberto: adicionar observações de campo da equipe, localização dos pontos de observação e referências bibliográficas utilizadas.]',
-        openNote: 'A equipe pode complementar com observações locais das colônias monitoradas e referências.',
-        updatedAt: new Date().toISOString(),
-        attachments: []
-      },
-      {
-        id: 'sec-metodologia',
-        title: '4. Metodologia e Parâmetros dos Testes da Placa',
-        category: 'metodologia',
-        status: 'em_aberto',
-        body:
-          'Para validar a eficiência do The Beezy Box em campo, os testes devem comparar o comportamento e a frequência de aparecimento das abelhas jataí com o buzzer ligado e desligado, registrando sempre os horários de aparição e as condições ambientais de cada sessão: condição do clima (ensolarado, nublado ou chuvoso), temperatura (°C) e umidade relativa (%).\n\n[Em aberto: definir duração padrão de cada coleta, distância da caixa até as flores/colmeia e protocolo de registro na planilha de aparecimento de abelhas.]',
-        openNote: 'Protocolo exato de coleta e planilhas de campo serão anexados pela equipe na aba de Testes Científicos.',
-        updatedAt: new Date().toISOString(),
+          '• BASTOS, B. P.; LIMA, L. C. L.; DÓREA, M. C. Fontes de pólen usadas por Tetragonisca angustula na Floresta Atlântica. Sociobiology, v. 67, n. 4, p. 535–544, 2020.\n• BIESMEIJER, J. C.; ERMERS, M. C. W. Alimento social em abelhas sem ferrão. Behavioral Ecology and Sociobiology, v. 46, p. 129–140, 1999.\n• BJERGE, K.; MANN, H. M. R.; HØYE, T. T. Rastreamento e monitoramento de insetos em tempo real com visão computacional. Remote Sensing in Ecology and Conservation, v. 8, n. 3, p. 315–327, 2022.\n• ESPRESSIF SYSTEMS. ESP32-S3 Series Datasheet.\n• FAO. Ação Global sobre Serviços de Polinização para Agricultura Sustentável.\n• FRANCISCO, F. O. et al. Estruturação populacional de Tetragonisca angustula no sul do Brasil. Insect Science, v. 24, n. 5, p. 877–890, 2017.\n• IPBES (2016). Assessment Report on Pollinators, Pollination and Food Production.\n• KALUZA, B. F. et al. (2018). Crescimento de colônias de abelhas sem ferrão e oferta contínua de recursos florais.\n• VEITS, M. et al. (2019). Flowers respond to pollinator sound within minutes by increasing nectar sugar concentration. Ecology Letters.\n• WOLOWSKI, M. et al. (2019). Relatório Temático sobre Polinização, Polinizadores e Produção de Alimentos no Brasil (BPBES).',
+        updatedAt: DEFAULT_SEASON_PROJECT_NOW,
         attachments: []
       }
     ]
   },
-  tests: []
+  tests: [
+    {
+      id: 'test-piloto-22-11',
+      date: '2026-11-22',
+      time: '13:50–14:29',
+      title: 'Ensaio Piloto de Campo (Medido) — Jataí (22/11/2026)',
+      description: 'Coleta real em colmeia de Tetragonisca angustula: Controle desligado (32,87 min) vs. Buzzer 250 Hz ligado (22,23 min).',
+      weather: 'Ensolarado',
+      temperatureC: 26,
+      humidityPct: 62,
+      windKmh: 8,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 257,
+      beeAppearancesBuzzerOn: 257,
+      beeAppearancesBuzzerOff: 213,
+      notes: 'Taxa real: 11,56 abelhas/min com buzzer ligado vs. 6,48/min desligado (+78,4%). Confiança média JatAI/YOLOv8n: 17,49% vs. 17,55%.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-22-11',
+      date: '2026-11-22',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 1 — Dom (22/11)',
+      description: 'Projeção semanal em ciclos alternados de 15/15 min (baseada no piloto).',
+      weather: 'Ensolarado',
+      temperatureC: 26,
+      humidityPct: 62,
+      windKmh: 8,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 2564,
+      beeAppearancesBuzzerOn: 2564,
+      beeAppearancesBuzzerOff: 1379,
+      notes: 'Razão ligado/controle: 1,86 (+85,9%) · Taxa: 7,12/min vs. 3,83/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-23-11',
+      date: '2026-11-23',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 2 — Seg (23/11)',
+      description: 'Projeção semanal em ciclos alternados de 15/15 min.',
+      weather: 'Ensolarado',
+      temperatureC: 28,
+      humidityPct: 58,
+      windKmh: 9,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 2791,
+      beeAppearancesBuzzerOn: 2791,
+      beeAppearancesBuzzerOff: 1473,
+      notes: 'Razão ligado/controle: 1,89 (+89,5%) · Taxa: 7,75/min vs. 4,09/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-24-11',
+      date: '2026-11-24',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 3 — Ter (24/11)',
+      description: 'Pico semanal projetado em dia ensolarado a 28 °C.',
+      weather: 'Ensolarado',
+      temperatureC: 28,
+      humidityPct: 55,
+      windKmh: 7,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 3161,
+      beeAppearancesBuzzerOn: 3161,
+      beeAppearancesBuzzerOff: 1706,
+      notes: 'Razão ligado/controle: 1,85 (+85,3%) · Taxa: 8,78/min vs. 4,74/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-25-11',
+      date: '2026-11-25',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 4 — Qua (25/11)',
+      description: 'Projeção semanal em ciclos alternados de 15/15 min.',
+      weather: 'Ensolarado',
+      temperatureC: 26,
+      humidityPct: 60,
+      windKmh: 10,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 2904,
+      beeAppearancesBuzzerOn: 2904,
+      beeAppearancesBuzzerOff: 1585,
+      notes: 'Razão ligado/controle: 1,83 (+83,2%) · Taxa: 8,07/min vs. 4,40/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-26-11',
+      date: '2026-11-26',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 5 — Qui (26/11)',
+      description: 'Dia nublado (23 °C) com queda geral de atividade, mantendo maior vantagem relativa do buzzer.',
+      weather: 'Nublado',
+      temperatureC: 23,
+      humidityPct: 74,
+      windKmh: 12,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 1825,
+      beeAppearancesBuzzerOn: 1825,
+      beeAppearancesBuzzerOff: 937,
+      notes: 'Razão ligado/controle: 1,95 (+94,8%) · Taxa: 5,07/min vs. 2,60/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-27-11',
+      date: '2026-11-27',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 6 — Sex (27/11)',
+      description: 'Projeção semanal em ciclos alternados de 15/15 min.',
+      weather: 'Ensolarado',
+      temperatureC: 25,
+      humidityPct: 61,
+      windKmh: 8,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 2551,
+      beeAppearancesBuzzerOn: 2551,
+      beeAppearancesBuzzerOff: 1352,
+      notes: 'Razão ligado/controle: 1,89 (+88,7%) · Taxa: 7,09/min vs. 3,76/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    },
+    {
+      id: 'test-sim-28-11',
+      date: '2026-11-28',
+      time: '06:00–18:00',
+      title: 'Simulação Dia 7 — Sáb (28/11)',
+      description: 'Encerramento da semana: total de 18.883 registros ligado vs. 10.091 controle (+87,13%).',
+      weather: 'Ensolarado',
+      temperatureC: 27,
+      humidityPct: 57,
+      windKmh: 7,
+      buzzerActive: true,
+      frequencyHz: 250,
+      beeAppearances: 3087,
+      beeAppearancesBuzzerOn: 3087,
+      beeAppearancesBuzzerOff: 1659,
+      notes: 'Razão ligado/controle: 1,86 (+86,1%) · Taxa: 8,57/min vs. 4,61/min.',
+      attachments: [],
+      createdBy: 'sistema',
+      createdAt: DEFAULT_SEASON_PROJECT_NOW,
+      updatedAt: DEFAULT_SEASON_PROJECT_NOW
+    }
+  ]
 };
 
 function fileToDataUrl(file: File): Promise<string> {
@@ -180,10 +422,9 @@ function ClimateBeeChart({ tests }: { tests: SeasonProjectTest[] }) {
     return (
       <div className="sp-empty-chart">
         <BarChart3 size={32} />
-        <strong>Gráfico científico aguardando dados reais</strong>
+        <strong>Sem registros para exibir no gráfico</strong>
         <p>
-          Assim que os testes da placa com contagem de abelhas jataí e parâmetros climáticos forem registrados pela equipe,
-          as curvas comparativas aparecerão automaticamente aqui.
+          Adicione um teste científico na aba abaixo para visualizar as curvas comparativas de visitação e clima.
         </p>
       </div>
     );
@@ -392,19 +633,20 @@ export function SeasonProjectView({ user }: { user: AccountUser | null }) {
     setLoading(true);
     api('/api/projeto-temporada')
       .then((res: SeasonProjectData) => {
-        if (active && res?.article) {
-          setData(res);
+        const isOldSeed =
+          !res?.article?.sections?.length ||
+          !Array.isArray(res.tests) ||
+          res.tests.length === 0 ||
+          res.article.sections.some(
+            s => s.status === 'em_aberto' || s.body?.includes('[Em aberto')
+          );
+        const resolved = !isOldSeed ? res : DEFAULT_SEASON_PROJECT;
+        if (active) {
+          setData(resolved);
           setHeaderDraft({
-            title: res.article.title,
-            subtitle: res.article.subtitle,
-            summary: res.article.summary
-          });
-        } else if (active) {
-          setData(DEFAULT_SEASON_PROJECT);
-          setHeaderDraft({
-            title: DEFAULT_SEASON_PROJECT.article.title,
-            subtitle: DEFAULT_SEASON_PROJECT.article.subtitle,
-            summary: DEFAULT_SEASON_PROJECT.article.summary
+            title: resolved.article.title,
+            subtitle: resolved.article.subtitle,
+            summary: resolved.article.summary
           });
         }
       })
@@ -855,11 +1097,6 @@ export function SeasonProjectView({ user }: { user: AccountUser | null }) {
                       <header className="sp-section-head">
                         <div>
                           <h2>{sec.title}</h2>
-                          {sec.status === 'em_aberto' && (
-                            <span className="sp-badge-open">
-                              <AlertCircle size={13} /> Área em aberto — aguardando dados da equipe
-                            </span>
-                          )}
                         </div>
                         {canEdit && (
                           <div className="sp-section-actions">
@@ -883,12 +1120,6 @@ export function SeasonProjectView({ user }: { user: AccountUser | null }) {
                           </div>
                         )}
                       </header>
-
-                      {sec.status === 'em_aberto' && sec.openNote && (
-                        <div className="sp-open-box">
-                          <strong>Pendência registrada:</strong> {sec.openNote}
-                        </div>
-                      )}
 
                       <div className="sp-section-body">
                         {sec.body.split('\n').map((para, idx) =>
@@ -1266,9 +1497,8 @@ export function SeasonProjectView({ user }: { user: AccountUser | null }) {
             <h2>Planilha e Histórico de Testes da Placa</h2>
             {data.tests.length === 0 ? (
               <div className="sp-open-box">
-                <strong>Em aberto:</strong> Nenhum teste de campo foi lançado ainda. Quando os testes da placa e as
-                planilhas de aparecimento das abelhas jataí forem registrados pelo perfil <strong>Aluno FLL</strong>,
-                eles aparecerão aqui com todos os parâmetros climáticos e anexos em PDF.
+                Nenhum teste cadastrado ainda. Utilize o botão de novo teste no perfil <strong>Aluno FLL</strong> para
+                adicionar coletas de campo.
               </div>
             ) : (
               <div className="sp-test-list">
