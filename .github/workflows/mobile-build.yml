@@ -37,7 +37,7 @@ jobs:
         working-directory: apps/web
         run: npx cap sync android
 
-      - name: Prepare Release Keystore
+      - name: Prepare Release Keystore (Fixed Signature)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           HORTOBOTS_KEYSTORE_PASSWORD: ${{ secrets.HORTOBOTS_KEYSTORE_PASSWORD }}
@@ -47,6 +47,8 @@ jobs:
           KS_PATH="$GITHUB_WORKSPACE/apps/web/android/hortobots-release.keystore"
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KS_PATH"
+          elif [ -f "$KS_PATH" ]; then
+            echo "Reutilizando keystore fixa existente: $KS_PATH"
           else
             keytool -genkeypair -v -keystore "$KS_PATH" \
               -alias "${HORTOBOTS_KEY_ALIAS:-hortobots}" \
@@ -54,6 +56,11 @@ jobs:
               -storepass "${HORTOBOTS_KEYSTORE_PASSWORD:-hortobots2026}" \
               -keypass "${HORTOBOTS_KEY_PASSWORD:-hortobots2026}" \
               -dname "CN=Hortobots Planning, OU=SESI Hortobots, O=SESI 437, L=Hortolandia, ST=SP, C=BR"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$KS_PATH"
+            git commit -m "chore(mobile): salvar keystore fixa para futuras atualizações sem conflito [skip ci]"
+            git push origin HEAD:Mobile || true
           fi
           echo "HORTOBOTS_KEYSTORE_PATH=$KS_PATH" >> $GITHUB_ENV
 
