@@ -37,14 +37,41 @@ jobs:
         working-directory: apps/web
         run: npx cap sync android
 
-      - name: Build Debug APK
+      - name: Prepare Release Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          HORTOBOTS_KEYSTORE_PASSWORD: ${{ secrets.HORTOBOTS_KEYSTORE_PASSWORD }}
+          HORTOBOTS_KEY_ALIAS: ${{ secrets.HORTOBOTS_KEY_ALIAS }}
+          HORTOBOTS_KEY_PASSWORD: ${{ secrets.HORTOBOTS_KEY_PASSWORD }}
+        run: |
+          KS_PATH="$GITHUB_WORKSPACE/apps/web/android/hortobots-release.keystore"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KS_PATH"
+          else
+            keytool -genkeypair -v -keystore "$KS_PATH" \
+              -alias "${HORTOBOTS_KEY_ALIAS:-hortobots}" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "${HORTOBOTS_KEYSTORE_PASSWORD:-hortobots2026}" \
+              -keypass "${HORTOBOTS_KEY_PASSWORD:-hortobots2026}" \
+              -dname "CN=Hortobots Planning, OU=SESI Hortobots, O=SESI 437, L=Hortolandia, ST=SP, C=BR"
+          fi
+          echo "HORTOBOTS_KEYSTORE_PATH=$KS_PATH" >> $GITHUB_ENV
+
+      - name: Build Signed Release APK
         working-directory: apps/web/android
+        env:
+          HORTOBOTS_KEYSTORE_PASSWORD: ${{ secrets.HORTOBOTS_KEYSTORE_PASSWORD }}
+          HORTOBOTS_KEY_ALIAS: ${{ secrets.HORTOBOTS_KEY_ALIAS }}
+          HORTOBOTS_KEY_PASSWORD: ${{ secrets.HORTOBOTS_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
-      - name: Rename APK
-        run: cp apps/web/android/app/build/outputs/apk/debug/app-debug.apk hortobots-planning.apk
+      - name: Verify & Rename APK
+        run: |
+          cp apps/web/android/app/build/outputs/apk/release/app-release.apk hortobots-planning.apk
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/apksigner" verify --verbose hortobots-planning.apk || true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Hortobots Planning — Composição Dedicada para Modo Retrato (Portrait)
+   --------------------------------------------------------------------------
+   - O modo PAISAGEM (landscape) permanece 100% fiel ao layout desktop/site.
+   - No modo RETRATO (portrait), os elementos são reorganizados como um
+     webapp mobile nativo, responsivo de 320px (celulares compactos) até
+     900px (tablets em retrato).
+   ========================================================================== */
+
+@media (orientation: portrait) and (max-width: 900px) {
+  :root {
+    --hb-safe-top: env(safe-area-inset-top, 0px);
+    --hb-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --hb-safe-left: env(safe-area-inset-left, 0px);
+    --hb-safe-right: env(safe-area-inset-right, 0px);
+    --hb-portrait-pad: clamp(12px, 3.8vw, 22px);
+    --hb-touch-min: 44px;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Evita zoom automático do iOS ao focar inputs em retrato */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Alvos de toque confortáveis (Material / Apple HIG >= 44px) */
+  button,
+  .button,
+  .sp-btn-primary,
+  .sp-btn-outline,
+  .sp-btn-danger,
+  .home-drawer-link,
+  .drawer-sublink,
+  .offline-media-btn {
+    min-height: var(--hb-touch-min);
+  }
+
+  /* Container e padding respeitando notch/barra de gestos */
+  main,
+  .page,
+  .shell-main,
+  .hub-main,
+  .sp-wrapper,
+  .sp-container,
+  .season-project-view {
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding-left: max(var(--hb-portrait-pad), var(--hb-safe-left)) !important;
+    padding-right: max(var(--hb-portrait-pad), var(--hb-safe-right)) !important;
+    padding-bottom: calc(24px + var(--hb-safe-bottom)) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Tipografia fluida confortável em retrato */
+  h1 {
+    font-size: clamp(1.35rem, 6vw, 1.95rem) !important;
+    line-height: 1.2 !important;
+    word-break: break-word;
+  }
+
+  h2 {
+    font-size: clamp(1.12rem, 4.8vw, 1.45rem) !important;
+    line-height: 1.25 !important;
+    word-break: break-word;
+  }
+
+  h3 {
+    font-size: clamp(1rem, 4.2vw, 1.2rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  p,
+  li {
+    font-size: clamp(0.92rem, 3.6vw, 1rem);
+    line-height: 1.58;
+  }
+
+  /* Topbar / Header empilhado e limpo */
+  .topbar,
+  .site-header,
+  .portal-topbar,
+  .sp-topbar {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding-top: max(10px, var(--hb-safe-top)) !important;
+    padding-left: max(12px, var(--hb-safe-left)) !important;
+    padding-right: max(12px, var(--hb-safe-right)) !important;
+  }
+
+  /* Home / Hub — grade vertical de cadernos */
+  .home-grid,
+  .hub-grid,
+  .notebooks-grid,
+  .home-cards,
+  .cards-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  /* Drawer ocupando largura agradável no modo retrato */
+  .home-drawer,
+  .nav-drawer,
+  .drawer-panel {
+    width: min(88vw, 340px) !important;
+    max-width: 92vw !important;
+    padding-top: max(16px, var(--hb-safe-top)) !important;
+    padding-bottom: max(20px, var(--hb-safe-bottom)) !important;
+  }
+
+  /* Abas principais (ex: Artigo e Conscientização | Testes Científicos e Clima) */
+  .sp-tabs,
+  .bio-tabs,
+  .tabs-bar,
+  .tab-list {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 8px !important;
+    padding: 6px !important;
+    border-radius: 14px !important;
+  }
+
+  .sp-tabs > button,
+  .bio-tabs > button,
+  .tabs-bar > button,
+  .tab-list > button {
+    flex: 1 0 auto !important;
+    white-space: nowrap !important;
+    scroll-snap-align: start;
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    justify-content: center !important;
+  }
+
+  /* Projeto da Temporada — Reorganização completa em retrato */
+  .sp-hero,
+  .sp-header {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .sp-hero-actions,
+  .sp-section-head,
+  .sp-test-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .sp-section-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .sp-section-actions > button {
+    flex: 1 1 140px !important;
+    justify-content: center !important;
+  }
+
+  /* Layout do Artigo: índice vira faixa horizontal deslizável no topo */
+  .sp-article-layout,
+  .sp-grid,
+  .sp-body-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .sp-toc,
+  .sp-sidebar,
+  .sp-index {
+    position: static !important;
+    width: 100% !important;
+    max-height: none !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sp-toc ul,
+  .sp-toc nav,
+  .sp-index-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding-bottom: 4px !important;
+  }
+
+  .sp-toc li,
+  .sp-toc a,
+  .sp-toc button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    max-width: 78vw !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* KPIs em 2 colunas organizadas */
+  .sp-kpi-grid,
+  .kpi-grid,
+  .stats-grid,
+  .metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .sp-card,
+  .sp-section,
+  .sp-test-item {
+    padding: 14px !important;
+    border-radius: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Imagens, vídeos, PDFs e gráficos sempre contidos na tela */
+  img,
+  video,
+  iframe,
+  svg.sp-chart-svg {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+  .sp-attachments-grid,
+  .media-grid,
+  .gallery-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .sp-chart-wrap,
+  .chart-container,
+  .table-wrap,
+  .table-responsive {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Formulários em coluna única */
+  .form-grid,
+  .form-row,
+  .sp-form-grid,
+  .grid-2,
+  .grid-3,
+  .two-col,
+  .three-col {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Modais em estilo bottom-sheet / full-width legível */
+  .modal-content,
+  .dialog-content,
+  .sp-modal {
+    width: calc(100vw - 16px) !important;
+    max-width: 100vw !important;
+    max-height: calc(100dvh - 24px - var(--hb-safe-top) - var(--hb-safe-bottom)) !important;
+    overflow-y: auto !important;
+    border-radius: 18px !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Documentos de competição e lista de registros */
+  .docs-grid,
+  .records-grid,
+  .tests-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Iframe do Portal BIOGLOW ocupando altura segura */
+  .portal-frame,
+  .team-portal-frame iframe {
+    width: 100% !important;
+    min-height: calc(100dvh - 64px - var(--hb-safe-top) - var(--hb-safe-bottom)) !important;
+  }
+}
+
+/* Celulares muito compactos em retrato (<= 360px) */
+@media (orientation: portrait) and (max-width: 360px) {
+  .sp-kpi-grid,
+  .kpi-grid,
+  .stats-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .sp-section-actions > button {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* Tablets em retrato (601px - 900px): aproveita espaço com 2 colunas equilibradas */
+@media (orientation: portrait) and (min-width: 601px) and (max-width: 900px) {
+  .home-grid,
+  .hub-grid,
+  .notebooks-grid,
+  .docs-grid,
+  .sp-attachments-grid,
+  .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sp-kpi-grid,
+  .kpi-grid,
+  .stats-grid,
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}

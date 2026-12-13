@@ -7,10 +7,19 @@ const SYNC_ENDPOINTS = [
   '/api/updates',
   '/api/documents',
   '/api/season-project',
+  '/api/projeto-temporada',
   '/api/bioglow/news',
   '/api/public/teams/sesi-hortobots-fll',
   '/api/public/teams/under-construction-fll',
   '/api/public/teams/hortobots-obr'
+];
+
+const STATIC_OFFLINE_ASSETS = [
+  '/bioglow/season-project/equipe-hortobots.jpg',
+  '/bioglow/season-project/grafico-comparativo-250hz.webp',
+  '/bioglow/season-project/prototipo-beezy-box.jpg',
+  '/bioglow/season-project/validacao-especialista-sesi.jpg',
+  '/bioglow/season-project/validacao-unesp.jpg'
 ];
 
 let installed = false;
@@ -66,8 +75,28 @@ export function installOfflineFetch(): void {
   // Sincroniza dados principais e PDFs de competição em segundo plano quando há conexão (Wi-Fi ou dados móveis)
   const syncAll = async () => {
     if (!navigator.onLine) return;
+    try {
+      await navigator.storage?.persist?.();
+    } catch {
+      // Ignora se navegador não suportar
+    }
+
     await Promise.all(
       SYNC_ENDPOINTS.map(ep => window.fetch(ep).catch(() => null))
+    );
+
+    // Garante cache local dos elementos gráficos do Projeto da Temporada
+    await Promise.all(
+      STATIC_OFFLINE_ASSETS.map(async url => {
+        try {
+          const already = await isMediaSavedOffline(url);
+          if (!already) {
+            await saveMediaOffline(url, url.split('/').pop() || 'asset');
+          }
+        } catch {
+          // Ignora erro individual
+        }
+      })
     );
 
     // Baixa automaticamente PDFs de competição para acesso offline (vídeos e fotos permanecem opcionais)
