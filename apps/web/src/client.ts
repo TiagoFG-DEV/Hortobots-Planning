@@ -1,4 +1,10 @@
-export const API = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:3000' : '');
+import { Capacitor } from '@capacitor/core';
+
+const PROD_API_URL = 'https://hortobots-planning.onrender.com';
+
+export const API =
+  import.meta.env.VITE_API_BASE_URL ||
+  (Capacitor.isNativePlatform() ? PROD_API_URL : import.meta.env.DEV ? 'http://localhost:3000' : '');
 
 export const auth = () => sessionStorage.getItem('hortobots-token') || '';
 

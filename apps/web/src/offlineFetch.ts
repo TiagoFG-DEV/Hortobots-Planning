@@ -1,14 +1,14 @@
 import { isMediaSavedOffline, readApiCache, saveApiCache, saveMediaOffline } from './offlineStore';
+import { API } from './client';
+import { checkAndNotifyUpdates } from './mobileNotifications';
 
 const SYNC_ENDPOINTS = [
   '/api/records',
   '/api/testes',
   '/api/events',
   '/api/updates',
-  '/api/documents',
-  '/api/season-project',
+  '/api/documentos',
   '/api/projeto-temporada',
-  '/api/bioglow/news',
   '/api/public/teams/sesi-hortobots-fll',
   '/api/public/teams/under-construction-fll',
   '/api/public/teams/hortobots-obr'
@@ -35,21 +35,29 @@ export function installOfflineFetch(): void {
     const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
 
     let isApiGet = false;
+    let isApiCall = false;
     let cacheKey = urlStr;
+    let resolvedInput: RequestInfo | URL = input;
     try {
       const parsed = new URL(urlStr, window.location.origin);
-      isApiGet = method === 'GET' && parsed.pathname.startsWith('/api/');
+      isApiCall = parsed.pathname.startsWith('/api/');
+      isApiGet = method === 'GET' && isApiCall;
       cacheKey = `${parsed.pathname}${parsed.search}`;
+
+      // No app nativo (Capacitor), chamadas relativas '/api/...' devem ir para a API de produção
+      if (isApiCall && API && typeof input === 'string' && input.startsWith('/api/')) {
+        resolvedInput = `${API}${input}`;
+      }
     } catch {
       isApiGet = false;
     }
 
     if (!isApiGet) {
-      return nativeFetch(input, init);
+      return nativeFetch(resolvedInput, init);
     }
 
     try {
-      const res = await nativeFetch(input, init);
+      const res = await nativeFetch(resolvedInput, init);
       if (res.ok) {
         const ct = res.headers.get('content-type') || '';
         if (ct.includes('application/json')) {
@@ -99,26 +107,43 @@ export function installOfflineFetch(): void {
       })
     );
 
-    // Baixa automaticamente PDFs de competição para acesso offline (vídeos e fotos permanecem opcionais)
+    // Baixa automaticamente PDFs de competição para acesso offline e verifica notificações
     try {
-      const docsRes = await window.fetch('/api/documents');
+      const docsRes = await window.fetch('/api/documentos');
       if (docsRes.ok) {
         const docs = await docsRes.json();
         if (Array.isArray(docs)) {
           for (const doc of docs) {
-            const url = doc?.fileUrl || doc?.url || (doc?.id ? `/api/documents/${doc.id}/file` : '');
-            if (!url) continue;
-            const isPdf = String(url).toLowerCase().includes('.pdf') || String(doc?.mimeType || '').includes('pdf') || String(doc?.type || '').toLowerCase().includes('pdf');
-            if (!isPdf) continue;
+            if (!doc?.id) continue;
+            const url = `${API || ''}/api/documentos/download/${doc.id}?v=ptbr_sesi_v3`;
             const already = await isMediaSavedOffline(url);
             if (!already) {
               await saveMediaOffline(url, doc?.title || doc?.name || 'Documento PDF').catch(() => {});
             }
           }
+          await checkAndNotifyUpdates('documentos', docs).catch(() => {});
         }
       }
     } catch {
       // Ignora falhas silenciosamente em segundo plano
+    }
+
+    // Verifica novidades em registros e testes para notificar o usuário
+    try {
+      const [recRes, testRes] = await Promise.all([
+        window.fetch('/api/records').catch(() => null),
+        window.fetch('/api/testes').catch(() => null)
+      ]);
+      if (recRes?.ok) {
+        const recs = await recRes.json().catch(() => null);
+        if (Array.isArray(recs)) await checkAndNotifyUpdates('records', recs).catch(() => {});
+      }
+      if (testRes?.ok) {
+        const testes = await testRes.json().catch(() => null);
+        if (Array.isArray(testes)) await checkAndNotifyUpdates('testes', testes).catch(() => {});
+      }
+    } catch {
+      // Ignora falhas
     }
   };
 

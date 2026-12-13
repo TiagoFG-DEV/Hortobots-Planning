@@ -51,7 +51,14 @@ export async function readApiCache<T = unknown>(key: string): Promise<T | null> 
 export async function saveMediaOffline(url: string, name: string): Promise<CachedMediaEntry> {
   const res = await fetch(url, { mode: 'cors' });
   if (!res.ok) throw new Error(`Falha ao baixar mídia (${res.status})`);
+  const ct = (res.headers.get('content-type') || '').toLowerCase();
+  if (ct.includes('text/html')) {
+    throw new Error('Conteúdo HTML inesperado em vez de arquivo/mídia.');
+  }
   const blob = await res.blob();
+  if (blob.type.toLowerCase().includes('text/html')) {
+    throw new Error('Blob HTML inesperado em vez de arquivo/mídia.');
+  }
   const entry: CachedMediaEntry = {
     url,
     name,

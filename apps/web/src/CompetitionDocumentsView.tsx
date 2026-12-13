@@ -22,6 +22,7 @@ import {
 import { API } from './client';
 import { getMediaOffline } from './offlineStore';
 import { OfflineMediaButton } from './OfflineMediaButton';
+import { PdfCanvasViewer } from './PdfCanvasViewer';
 
 interface CompetitionDocumentsViewProps {
   user: any;
@@ -375,8 +376,8 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
                         </p>
                       </div>
                     ) : (
-                      <iframe
-                        src={`${offlineBlobUrl || getDocViewerUrl(selectedDoc)}#toolbar=1&navpanes=0`}
+                      <PdfCanvasViewer
+                        url={offlineBlobUrl || getDocViewerUrl(selectedDoc)}
                         title={selectedDoc.title}
                         className="preview-iframe"
                       />
@@ -419,8 +420,8 @@ export function CompetitionDocumentsView({ user }: CompetitionDocumentsViewProps
               </button>
             </div>
           </div>
-          <iframe
-            src={`${offlineBlobUrl || getDocViewerUrl(selectedDoc)}#toolbar=1`}
+          <PdfCanvasViewer
+            url={offlineBlobUrl || getDocViewerUrl(selectedDoc)}
             title={selectedDoc.title}
             className="doc-fullscreen-iframe"
           />

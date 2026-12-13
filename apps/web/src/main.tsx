@@ -5,10 +5,12 @@ import './portrait-mobile.css';
 import { installOfflineFetch } from './offlineFetch';
 import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
+import { checkAndNotifyUpdates, requestMobileNotificationPermission } from './mobileNotifications';
 
 installOfflineFetch();
 
 if (Capacitor.isNativePlatform()) {
+  void requestMobileNotificationPermission();
   CapApp.addListener('backButton', ({ canGoBack }) => {
     if (canGoBack || window.history.length > 1) {
       window.history.back();
@@ -17,6 +19,12 @@ if (Capacitor.isNativePlatform()) {
     }
   }).catch(() => {});
 }
+
+window.addEventListener('message', event => {
+  if (event?.data?.type === 'hortobots-bioglow:news-updated' && Array.isArray(event.data.items)) {
+    void checkAndNotifyUpdates('noticias', event.data.items);
+  }
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

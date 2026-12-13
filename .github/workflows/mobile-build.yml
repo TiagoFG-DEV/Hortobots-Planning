@@ -29,6 +29,10 @@ jobs:
           java-version: 21
 
       - name: Install dependencies & build web
+        env:
+          VITE_API_BASE_URL: https://hortobots-planning.onrender.com
+          VITE_SUPABASE_URL: https://zinsqfrstpqbnrrxwtnk.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_utZRfXCR7tVYErfndFrnJA_ScISg1Th
         run: |
           npm ci
           npm run build
@@ -104,6 +108,10 @@ jobs:
           cache: npm
 
       - name: Install dependencies & build web
+        env:
+          VITE_API_BASE_URL: https://hortobots-planning.onrender.com
+          VITE_SUPABASE_URL: https://zinsqfrstpqbnrrxwtnk.supabase.co
+          VITE_SUPABASE_ANON_KEY: sb_publishable_utZRfXCR7tVYErfndFrnJA_ScISg1Th
         run: |
           npm ci
           npm run build
