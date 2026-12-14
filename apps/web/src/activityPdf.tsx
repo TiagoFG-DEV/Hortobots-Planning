@@ -1,3 +1,4 @@
+import { getMediaOffline } from './offlineStore';
 import {
   Circle,
   Document,
@@ -456,9 +457,15 @@ const canvasCover = (name: string, accent: string): string => {
 
 const imageToJpeg = async (url: string): Promise<string> => {
   if (!url) throw new Error('Imagem sem endereço.');
-  const response = await fetch(url, { mode: 'cors' });
-  if (!response.ok) throw new Error(`Falha ao carregar imagem (${response.status}).`);
-  const blob = await response.blob();
+  let blob: Blob | null = null;
+  const cached = await getMediaOffline(url).catch(() => null);
+  if (cached?.blob) {
+    blob = cached.blob;
+  } else {
+    const response = await fetch(url, { mode: 'cors' });
+    if (!response.ok) throw new Error(`Falha ao carregar imagem (${response.status}).`);
+    blob = await response.blob();
+  }
   if (blob.type === 'image/png' || blob.type === 'image/jpeg') return blobToDataUrl(blob);
   const bitmap = await createImageBitmap(blob);
   const canvas = document.createElement('canvas');
@@ -1255,8 +1262,8 @@ export const ActivityDocument = ({ item, kind, team, media, teamLogo, competitio
 export async function generateActivityPdf({ item, kind, team, resolveMediaUrl }: GenerateActivityPdfOptions) {
   const identity = TEAM[team];
   const [teamLogo, competitionLogo, media] = await Promise.all([
-    imageToJpeg(identity.teamLogo),
-    imageToJpeg(identity.competitionLogo),
+    imageToJpeg(identity.teamLogo).catch(() => canvasCover(identity.label, identity.primary)),
+    imageToJpeg(identity.competitionLogo).catch(() => canvasCover(identity.competition, identity.secondary)),
     prepareMedia(Array.isArray(item.media) ? item.media : [], resolveMediaUrl, identity.primary)
   ]);
   const blob = await pdf(

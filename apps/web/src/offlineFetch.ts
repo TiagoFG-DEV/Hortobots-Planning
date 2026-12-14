@@ -3,10 +3,10 @@ import { API } from './client';
 import { checkAndNotifyUpdates } from './mobileNotifications';
 
 const SYNC_ENDPOINTS = [
-  '/api/records',
+  '/api/registros',
   '/api/testes',
-  '/api/events',
-  '/api/updates',
+  '/api/eventos',
+  '/api/feedbacks',
   '/api/documentos',
   '/api/projeto-temporada',
   '/api/public/teams/sesi-hortobots-fll',
@@ -128,19 +128,33 @@ export function installOfflineFetch(): void {
       // Ignora falhas silenciosamente em segundo plano
     }
 
-    // Verifica novidades em registros e testes para notificar o usuário
+    // Baixa automaticamente os detalhes individuais de TODOS os registros e testes para abrir 100% offline
     try {
       const [recRes, testRes] = await Promise.all([
-        window.fetch('/api/records').catch(() => null),
+        window.fetch('/api/registros').catch(() => null),
         window.fetch('/api/testes').catch(() => null)
       ]);
       if (recRes?.ok) {
         const recs = await recRes.json().catch(() => null);
-        if (Array.isArray(recs)) await checkAndNotifyUpdates('records', recs).catch(() => {});
+        if (Array.isArray(recs)) {
+          await checkAndNotifyUpdates('records', recs).catch(() => {});
+          for (const rec of recs) {
+            if (!rec?.id) continue;
+            await saveApiCache(`/api/registros/${rec.id}`, rec);
+            await window.fetch(`/api/registros/${rec.id}`).catch(() => null);
+          }
+        }
       }
       if (testRes?.ok) {
         const testes = await testRes.json().catch(() => null);
-        if (Array.isArray(testes)) await checkAndNotifyUpdates('testes', testes).catch(() => {});
+        if (Array.isArray(testes)) {
+          await checkAndNotifyUpdates('testes', testes).catch(() => {});
+          for (const t of testes) {
+            if (!t?.id) continue;
+            await saveApiCache(`/api/testes/${t.id}`, t);
+            await window.fetch(`/api/testes/${t.id}`).catch(() => null);
+          }
+        }
       }
     } catch {
       // Ignora falhas
