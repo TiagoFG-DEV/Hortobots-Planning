@@ -3667,12 +3667,15 @@ textarea {
   }
 }
 
-/* Uma Ãºnica rolagem vertical e cenÃ¡rios presos ao viewport */
+/* Uma única rolagem vertical fluida (compatível com touch-scroll em Android/iOS) */
 html {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  scrollbar-width: none
+  min-height: 100%;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 html::-webkit-scrollbar {
@@ -3681,16 +3684,19 @@ html::-webkit-scrollbar {
 
 body {
   width: 100%;
-  height: 100svh;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: none;
+  min-height: 100dvh;
+  height: auto;
+  overflow: visible;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin
 }
 
 #root {
-  min-height: 100%;
-  overflow: visible
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: visible
 }
 
 .shell,
